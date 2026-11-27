@@ -224,3 +224,11 @@ out/
 *.zip
 *.rar
 
+
+# Datos privados y salidas de publicación
+.env.*
+*.pem
+*.key
+*.sql
+*.dump
+/_site/

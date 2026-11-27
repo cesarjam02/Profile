@@ -11786,14 +11786,33 @@ pre .code {
    Portfolio Enhancements - César Ayala
    ======================================== */
 
+/* Keep project cards and their actions aligned within each row. */
+#portfolio > .container > .row > div > .card,
+#service > .container > .row > div > .card {
+    height: 100%;
+    margin-bottom: 0;
+}
+
+#portfolio .card-body {
+    display: flex;
+    flex-direction: column;
+}
+
+#portfolio .card-body > .btn {
+    align-self: flex-start;
+    margin-top: auto;
+}
+
 /* Simple and elegant portfolio card effects */
-#portfolio .card {
-    transition: all 0.3s ease;
+#portfolio .card,
+#service .card {
+    transition: transform 300ms ease, box-shadow 300ms ease;
     border-radius: 8px;
     box-shadow: 0 2px 8px rgba(0,0,0,0.1);
 }
 
-#portfolio .card:hover {
+#portfolio .card:hover,
+#service .card:hover {
     transform: translateY(-3px);
     box-shadow: 0 5px 15px rgba(0,0,0,0.15);
 }
@@ -12063,4 +12082,246 @@ body.night-mode .close {
 
 body.night-mode .close:hover {
     color: #dc3545;
+}
+
+/* Portfolio motion */
+@media (prefers-reduced-motion: no-preference) {
+    .header-content {
+        animation: portfolio-enter 760ms cubic-bezier(.2, .7, .3, 1);
+    }
+
+    .motion-enter {
+        animation: portfolio-enter 640ms cubic-bezier(.2, .7, .3, 1) var(--motion-delay, 0ms) backwards;
+    }
+
+    #resume .progress-bar.motion-enter {
+        transform-origin: left;
+        animation: portfolio-fill 850ms cubic-bezier(.2, .7, .3, 1) var(--motion-delay, 0ms) backwards;
+    }
+
+    #portfolio .card:focus-within,
+    #service .card:focus-within {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, .18);
+    }
+}
+
+@keyframes portfolio-fill {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+}
+
+@keyframes portfolio-enter {
+    from {
+        opacity: 0;
+        translate: 0 18px;
+    }
+
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #portfolio .card,
+    #resume .card,
+    #service .card,
+    #portfolio .card-header i,
+    #resume .card-header i {
+        transition: none;
+    }
+
+    #portfolio .card:hover,
+    #resume .card:hover,
+    #service .card:hover,
+    #portfolio .card:hover .card-header i,
+    #resume .card:hover .card-header i {
+        transform: none;
+    }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    #portfolio .card,
+    #service .card {
+        transform-style: preserve-3d;
+    }
+
+    #portfolio .card.card-tilting,
+    #service .card.card-tilting {
+        z-index: 1;
+        transform: perspective(780px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) translateZ(12px);
+        transition: transform 110ms ease-out, box-shadow 220ms ease;
+        box-shadow: 0 18px 30px rgba(18, 22, 32, .22);
+    }
+
+    body.night-mode #portfolio .card.card-tilting,
+    body.night-mode #service .card.card-tilting {
+        box-shadow: 0 18px 30px rgba(0, 0, 0, .45);
+    }
+
+    #portfolio .card::after,
+    #service .card::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        pointer-events: none;
+        opacity: 0;
+        background: radial-gradient(circle at var(--light-x, 50%) var(--light-y, 50%), rgba(248, 92, 112, .19), transparent 66%);
+        transition: opacity 240ms ease;
+    }
+
+    #portfolio .card.card-tilting::after,
+    #service .card.card-tilting::after {
+        opacity: 1;
+    }
+
+    #portfolio .card-header,
+    #service .card-header {
+        transition: transform 260ms ease;
+    }
+
+    #portfolio .card-tilting .card-header,
+    #service .card-tilting .card-header {
+        transform: translateZ(24px);
+    }
+}
+
+/* Horizontal résumé panels */
+#resume .resume-experience,
+#resume .resume-education,
+#resume .resume-competencies,
+#resume .resume-meters {
+    display: grid;
+    gap: 1.25rem 1.5rem;
+    align-items: start;
+}
+
+#resume .resume-competencies {
+    margin-bottom: 30px;
+}
+
+#resume .resume-competencies > .card {
+    margin-bottom: 0;
+}
+
+#resume .resume-entry > :last-child,
+#resume .resume-meters .progress {
+    margin-bottom: 0 !important;
+}
+
+#resume .resume-institution {
+    --resume-seal-size: clamp(88px, 7vw, 112px);
+    display: flex;
+    align-items: center;
+    gap: .875rem;
+}
+
+#resume .resume-institution-text {
+    min-width: 0;
+}
+
+#resume .resume-institution-text p {
+    margin-bottom: 0;
+}
+
+#resume .resume-institution-text .resume-degree {
+    margin-bottom: .25rem;
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+#resume .resume-seal-coin {
+    flex: 0 0 var(--resume-seal-size);
+    width: var(--resume-seal-size);
+    height: var(--resume-seal-size);
+    perspective: 520px;
+}
+
+#resume .resume-seal {
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 7px;
+    border: 1px solid rgba(108, 117, 125, .3);
+    border-radius: 50%;
+    background-color: #fff;
+    object-fit: contain;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    #resume .resume-seal-coin:hover .resume-seal {
+        animation: resume-coin-spin 780ms cubic-bezier(.35, .05, .25, 1);
+    }
+}
+
+@keyframes resume-coin-spin {
+    0% {
+        transform: rotateY(0deg);
+        box-shadow: 0 0 0 rgba(108, 117, 125, 0);
+    }
+
+    50% {
+        transform: rotateY(180deg);
+        box-shadow: 0 4px 12px rgba(108, 117, 125, .25);
+    }
+
+    100% {
+        transform: rotateY(360deg);
+        box-shadow: 0 0 0 rgba(108, 117, 125, 0);
+    }
+}
+
+#resume .resume-entry-current {
+    grid-column: 1 / -1;
+}
+
+#resume .resume-entry-current ul {
+    padding-left: 1.25rem;
+}
+
+#resume .resume-experience .subtitle {
+    text-align: left;
+}
+
+@media (min-width: 576px) {
+    #resume .resume-experience,
+    #resume .resume-education,
+    #resume .resume-meters {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #resume .resume-entry-current ul {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: .4rem 1.75rem;
+    }
+}
+
+@media (min-width: 992px) {
+    #resume > .container,
+    #portfolio > .container,
+    #service > .container {
+        max-width: min(94%, 1800px);
+    }
+
+    #resume .resume-competencies {
+        grid-template-columns: minmax(0, 3fr) minmax(0, 1.25fr);
+    }
+
+    #resume .resume-competencies > .card:first-child .resume-meters {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    #resume .resume-competencies > .card:last-child .resume-meters {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (min-width: 1440px) {
+    #resume .resume-education,
+    #resume .resume-experience {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
 }

@@ -33,11 +33,23 @@ jobs:
         uses: actions/checkout@v4
       - name: Setup Pages
         uses: actions/configure-pages@v5
+      - name: Prepare public files
+        run: |
+          install -D -t _site index.html
+          install -D -t _site/assets/css assets/css/cesar.css
+          install -D -t _site/assets/js assets/js/cesar.js
+          install -D -t _site/assets/files assets/files/CV-CESAR-AYALA.pdf
+          install -D -t _site/assets/imgs assets/imgs/avatar.jpg assets/imgs/header.jpg
+          install -D -t _site/assets/imgs/education assets/imgs/education/udla.png assets/imgs/education/espoch.png assets/imgs/education/fatima.png assets/imgs/education/usfq.jpg
+          install -D -t _site/assets/vendors/jquery assets/vendors/jquery/jquery-3.4.1.js
+          install -D -t _site/assets/vendors/bootstrap assets/vendors/bootstrap/bootstrap.bundle.js assets/vendors/bootstrap/bootstrap.affix.js
+          install -D -t _site/assets/vendors/isotope assets/vendors/isotope/isotope.pkgd.js
+          install -D -t _site/assets/vendors/themify-icons/css assets/vendors/themify-icons/css/themify-icons.css
+          install -D -t _site/assets/vendors/themify-icons/fonts assets/vendors/themify-icons/fonts/themify.{eot,svg,ttf,woff}
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          # Upload entire repository
-          path: '.'
+          path: _site
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4

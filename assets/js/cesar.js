@@ -16,13 +16,13 @@
 $(document).ready(function(){
     $(".navbar .nav-link").on('click', function(event) {
 
-        if (this.hash !== "") {
+        if (this.hash !== "" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
 
             event.preventDefault();
 
             var hash = this.hash;
 
-            $('html, body').animate({
+            $('html, body').stop(true).animate({
                 scrollTop: $(hash).offset().top
             }, 700, function(){
                 window.location.hash = hash;
@@ -30,14 +30,6 @@ $(document).ready(function(){
         } 
     });
 });
-// download CV
-function descargarCV() {
-    const enlace = document.createElement('a');
-    enlace.href = 'assets/files/CV-CESAR-AYALA.pdf';
-    enlace.download = 'CV-CESAR-AYALA.pdf';
-    enlace.click();
-  }
-
 // Translation system
 const translations = {
     es: {
@@ -76,13 +68,25 @@ const translations = {
         work_experience: "Experiencia Laboral",
         education: "Educación",
         skills: "Habilidades",
+        skill_requirements_analysis: "Análisis de requisitos",
+        skill_interface_design: "Diseño de interfaces (UI/UX)",
+        skill_modular_architecture: "Arquitectura modular",
+        skill_payment_integration: "Integración de pagos",
+        skill_report_automation: "Automatización de reportes",
+        skill_process_optimization: "Optimización de procesos",
+        skill_data_cleaning: "Limpieza y preparación de datos",
+        skill_exploratory_analysis: "Análisis exploratorio de datos (EDA)",
+        skill_applied_statistics: "Estadística aplicada",
+        skill_predictive_models: "Modelado predictivo",
+        skill_dashboards: "Creación de dashboards",
+        skill_functional_testing: "Pruebas funcionales",
+        skill_quality_assurance: "Aseguramiento de calidad (QA)",
+        skill_business_intelligence: "Inteligencia de negocios (BI)",
+        skill_data_visualization: "Visualización de datos",
+        skill_responsive_web_design: "Diseño web adaptable",
         languages: "Idiomas",
         spanish: "Español",
         english: "Inglés",
-        hours_worked: "Horas Trabajadas",
-        finished_projects: "Proyectos Acabados",
-        satisfied_clients: "Clientes Satisfechos",
-        love: "Amor",
         my_services: "Mis Servicios",
         custom_web_development: "Desarrollo de Aplicaciones Web Personalizadas",
         custom_web_development_desc: "Creación de plataformas a medida para empresas e instituciones, adaptadas a necesidades específicas como gestión académica, seguimiento de usuarios, o sistemas administrativos.",
@@ -172,13 +176,25 @@ const translations = {
         work_experience: "Work Experience",
         education: "Education",
         skills: "Skills",
+        skill_requirements_analysis: "Requirements analysis",
+        skill_interface_design: "Interface design (UI/UX)",
+        skill_modular_architecture: "Modular architecture",
+        skill_payment_integration: "Payment integration",
+        skill_report_automation: "Report automation",
+        skill_process_optimization: "Process optimization",
+        skill_data_cleaning: "Data cleaning and preparation",
+        skill_exploratory_analysis: "Exploratory data analysis (EDA)",
+        skill_applied_statistics: "Applied statistics",
+        skill_predictive_models: "Predictive modeling",
+        skill_dashboards: "Dashboard development",
+        skill_functional_testing: "Functional testing",
+        skill_quality_assurance: "Quality assurance (QA)",
+        skill_business_intelligence: "Business intelligence (BI)",
+        skill_data_visualization: "Data visualization",
+        skill_responsive_web_design: "Responsive web design",
         languages: "Languages",
         spanish: "Spanish",
         english: "English",
-        hours_worked: "Hours Worked",
-        finished_projects: "Finished Projects",
-        satisfied_clients: "Satisfied Clients",
-        love: "Love",
         my_services: "My Services",
         custom_web_development: "Custom Web Application Development",
         custom_web_development_desc: "Creation of tailored platforms for companies and institutions, adapted to specific needs such as academic management, user tracking, or administrative systems.",
@@ -388,3 +404,65 @@ function initMap() {
       ]
     });
 }
+
+// Animate portfolio content once, as it enters the viewport.
+document.addEventListener('DOMContentLoaded', function () {
+    if (!('IntersectionObserver' in window) ||
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        return;
+    }
+
+    const observer = new IntersectionObserver(function (entries) {
+        const entering = entries.filter(function (entry) {
+            return entry.isIntersecting;
+        });
+        entering.forEach(function (entry, index) {
+            entry.target.style.setProperty('--motion-delay', Math.min(index, 3) * 85 + 'ms');
+            entry.target.classList.add('motion-enter');
+            observer.unobserve(entry.target);
+        });
+    }, { rootMargin: '0px 0px -36px 0px' });
+
+    const items = document.querySelectorAll(
+        '#about .about-card, #resume h2, #resume .card, #resume .progress-bar, ' +
+        '#portfolio h2, #portfolio .card, #service h2, #service .card, #contact .container'
+    );
+    items.forEach(function (item) {
+        observer.observe(item);
+    });
+});
+
+// Keep the pointer coordinates relative to the card's resting position.
+document.addEventListener('DOMContentLoaded', function () {
+    const tiltEnabled = window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+    const cards = document.querySelectorAll('#portfolio .card, #service .card');
+
+    cards.forEach(function (card) {
+        let bounds;
+
+        card.addEventListener('pointerenter', function (event) {
+            if (!tiltEnabled.matches || event.pointerType === 'touch') return;
+            bounds = card.getBoundingClientRect();
+        });
+
+        card.addEventListener('pointermove', function (event) {
+            if (!bounds || !bounds.width || !bounds.height || !tiltEnabled.matches) return;
+
+            const x = Math.min(1, Math.max(0, (event.clientX - bounds.left) / bounds.width));
+            const y = Math.min(1, Math.max(0, (event.clientY - bounds.top) / bounds.height));
+            card.style.setProperty('--tilt-x', (0.5 - y) * 18 + 'deg');
+            card.style.setProperty('--tilt-y', (x - 0.5) * 20 + 'deg');
+            card.style.setProperty('--light-x', x * 100 + '%');
+            card.style.setProperty('--light-y', y * 100 + '%');
+            card.classList.add('card-tilting');
+        });
+
+        function resetTilt() {
+            bounds = undefined;
+            card.classList.remove('card-tilting');
+        }
+
+        card.addEventListener('pointerleave', resetTilt);
+        card.addEventListener('pointercancel', resetTilt);
+    });
+});
