@@ -74,15 +74,6 @@ npm run dev
 docker-compose up -d
 ```
 
-### Variables de Entorno
-
-#### Backend (.env)
-```env
-DB_USERNAME=cesar
-DB_PASSWORD=password123
-JWT_SECRET=mySecretKey123456789012345678901234567890
-ADMIN_PASSWORD=admin123
-```
 
 
 ## 📚 API Endpoints
