@@ -84,12 +84,6 @@ JWT_SECRET=mySecretKey123456789012345678901234567890
 ADMIN_PASSWORD=admin123
 ```
 
-#### Frontend (.env)
-```env
-VITE_API_URL=http://localhost:8080/api
-VITE_APP_NAME=Portfolio César Ayala
-VITE_APP_VERSION=1.0.0
-```
 
 ## 📚 API Endpoints
 
